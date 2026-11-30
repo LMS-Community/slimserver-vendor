@@ -1,0 +1,11 @@
+--- Makefile.PL.original	2017-11-28 03:59:18
++++ Makefile.PL	2026-11-30 21:19:50
+@@ -248,6 +248,8 @@
+ 
+ my $inc_files = join(' ', glob 'include/*.h');
+ my $src_files = join(' ', glob 'src/*.c');
++
++push @LIBS, '-lm' unless $^O =~ /Win32/i;
+ 
+ WriteMakefile(
+     NAME              => 'Image::Scale',

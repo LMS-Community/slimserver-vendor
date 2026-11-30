@@ -797,6 +797,7 @@ function build {
             build_giflib
 
             build_module Test-NoWarnings-1.02 "" 0
+            patch -p0 < ../Image-Scale-Math-Lib.patch
             build_module Image-Scale-0.14 "--with-jpeg-includes="$BUILD/include" --with-jpeg-static \
                     --with-png-includes="$BUILD/include" --with-png-static \
                     --with-gif-includes="$BUILD/include" --with-gif-static"
